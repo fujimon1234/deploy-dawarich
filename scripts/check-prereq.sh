@@ -7,16 +7,6 @@ show_version() {
   printf '%s version %s\n' "$(basename -- "$0")" "$SCRIPT_VERSION"
 }
 
-case "${1:-}" in
-  -v|--version)
-    show_version
-    exit 0
-    ;;
-esac
-
-show_version
-
-
 fail=0
 
 ok() {
@@ -35,6 +25,15 @@ need_cmd() {
     ng "$1 not found"
   fi
 }
+
+case "${1:-}" in
+  -v|--version)
+    show_version
+    exit 0
+    ;;
+esac
+
+show_version
 
 USER_NAME="$(id -un)"
 USER_ID="$(id -u)"
@@ -194,3 +193,4 @@ else
 fi
 
 exit "$fail"
+
