@@ -1,6 +1,22 @@
 #!/bin/sh
 set -eu
 
+SCRIPT_VERSION="$(git describe --tags --always --dirty 2>/dev/null || echo 'deploy-0.2.1')"
+
+show_version() {
+  printf '%s version %s\n' "$(basename -- "$0")" "$SCRIPT_VERSION"
+}
+
+case "${1:-}" in
+  -v|--version)
+    show_version
+    exit 0
+    ;;
+esac
+
+show_version
+
+
 fail=0
 
 ok() {
